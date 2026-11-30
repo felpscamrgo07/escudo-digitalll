@@ -1,1 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escudo Digital - Seguranca, Leis e Golpes Online</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --text: #162032;
+      --muted: #4b5b76;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --border: #d5dfec;
+      --font-scale: 1;
+      --radius: 14px;
+    }
 
+    body.high-contrast {
+      --bg: #000000;
+      --surface: #111111;
+      --surface-alt: #1c1c1c;
+      --text: #ffffff;
+      --muted: #e5e7eb;
+      --primary: #fde047;
+      --primary-dark: #facc15;
+      --accent: #5eead4;
+      --danger: #fca5a5;
+      --danger-bg: #2a0a0a;
+      --warning: #fde68a;
+      --warning-bg: #291d04;
+      --border: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    .a11y-bar {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .a11y-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--surface-alt);
+    }
+
+    header.hero {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 44px 20px;
+    }
+
+    body.high-contrast header.hero {
+      background: #000000;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 12px;
+      font-size: 2.1rem;
+      line-height: 1.2;
+    }
+
+    header.hero p {
+      margin: 0 0 22px;
+      max-width: 720px;
+      font-size: 1.05rem;
+    }
+
+    nav.quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav.quick-nav a {
+      text-decoration: none;
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    body.high-contrast nav.quick-nav a {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      padding: 36px 0 56px;
+    }
+
+    section {
+      margin-bottom: 42px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .scam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .message-box {
+      background: var(--danger-bg);
+      border: 1px dashed var(--danger);
+      border-radius: 10px;
+      padding: 1
